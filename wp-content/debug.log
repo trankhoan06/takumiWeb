@@ -69,3 +69,9 @@
 [09-Feb-2026 07:33:23 UTC] PHP Notice:  Trying to access array offset on value of type bool in D:\takumiWeb\wp-content\themes\takumi\partials\section-banner.php on line 6
 [09-Feb-2026 07:33:23 UTC] PHP Notice:  Undefined variable: share_link in D:\takumiWeb\wp-content\themes\takumi\page.php on line 52
 [09-Feb-2026 07:33:23 UTC] PHP Notice:  Undefined variable: share_link in D:\takumiWeb\wp-content\themes\takumi\page.php on line 55
+[09-Feb-2026 16:35:18 UTC] PHP Parse error:  syntax error, unexpected 'echo' (T_ECHO) in D:\takumiWeb\wp-content\themes\takumi\inc\typerocket-config.php on line 47
+[09-Feb-2026 16:35:19 UTC] PHP Notice:  Function _load_textdomain_just_in_time được gọi <strong>không chính xác</strong>. Tải bản dịch cho miền <code>takumi</code> được kích hoạt quá sớm. Đây thường là dấu hiệu cho thấy một số mã trong plugin hoặc chủ đề chạy quá sớm. Bản dịch phải được tải tại hành động <code>init</code> hoặc sau đó. Vui lòng xem <a href="https://developer.wordpress.org/advanced-administration/debug/debug-wordpress/">Hướng dẫn Debug trong WordPress</a> để biết thêm thông tin. (Thông điệp này đã được thêm vào trong phiên bản 6.7.0.) in D:\takumiWeb\wp-includes\functions.php on line 6121
+[09-Feb-2026 16:35:20 UTC] PHP Notice:  Trying to access array offset on value of type bool in D:\takumiWeb\wp-includes\class-wp-recovery-mode-email-service.php on line 367
+[09-Feb-2026 16:35:20 UTC] PHP Notice:  Trying to access array offset on value of type bool in D:\takumiWeb\wp-includes\class-wp-recovery-mode-email-service.php on line 368
+[09-Feb-2026 16:35:23 UTC] PHP Parse error:  syntax error, unexpected 'echo' (T_ECHO) in D:\takumiWeb\wp-content\themes\takumi\inc\typerocket-config.php on line 47
+[09-Feb-2026 16:35:23 UTC] PHP Parse error:  syntax error, unexpected 'echo' (T_ECHO) in D:\takumiWeb\wp-content\themes\takumi\inc\typerocket-config.php on line 47

@@ -232,6 +232,10 @@ h1, h2{
     letter-spacing: .35rem;
     line-height: 3rem;
 }
+.txt_30{
+    font-size: 3rem;
+    line-height: 1;
+}
 .txt_40{
     font-size: 4rem;
     letter-spacing: .6rem;
@@ -248,7 +252,6 @@ h1, h2{
 }
 .img_full img{
   width: 100%;
-  object-fit: cover;
 }
 .img_fullfill img{
   width: 100%;

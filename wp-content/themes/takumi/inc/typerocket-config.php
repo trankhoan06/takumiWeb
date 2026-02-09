@@ -10,75 +10,171 @@ add_action('edit_form_after_title', function($post) use($editorSettings) {
 
         $form = tr_form();
         echo beginBox("Banner Chính",true);
-        echo $form->text('home_banner_video')->setLabel("Banner Video");
-        echo $form->image('home_banner_video_poster')->setLabel("Banner Video Poster");
-        echo $form->row(
-            $form->text('banner_content')->setLabel("Nội dung"),
-            $form->text('banner_link')->setLabel("Liên kết")
-        );
+        echo $form->text('banner_title')->setLabel("Tiêu đề");
+        echo $form->text('banner_des')->setLabel("Tiêu đề phụ");
+        echo $form->image('bg_banner')->setLabel("Background banner");
         echo endBox();
         //subdivision
 
         echo beginBox("Giới thiệu",true);
-        echo $form->text('about_title')->setLabel("Tiêu đề");
-        echo $form->editor('about_description')->setLabel("Mô tả");
         echo $form->repeater('about_items')->setLabel("Danh sách")->setFields([
-            $form->row(
-                $form->image('image')->setLabel("Logo"),
                 $form->text('title')->setLabel("Tiêu đề"),
-                $form->text('link')->setLabel("Liên kết")
-            )
+                $form->text('des')->setLabel("Mô tả"),
+
+        ]);
+        echo $form->text('about_subtitle')->setLabel("Tiêu đề phụ");
+        echo $form->editor('about_des')->setLabel("Mô tả");
+        echo endBox();
+
+
+        echo beginBox("Dịch vụ",true);
+        echo $form->image('service_img')->setLabel("hình ảnh");
+        echo $form->text('service_title')->setLabel("Tiêu đề");
+        echo $form->text('service_subtitle')->setLabel("Tiêu đề phụ");
+        echo $form->text('service_des')->setLabel("Mô tả");
+        echo $form->repeater('service_items')->setLabel("Danh sách")->setFields([
+                $form->image('img')->setLabel("icon"),
+                $form->text('des')->setLabel("Mô tả"),
+
+        ]);
+        echo $form->text('service_text')->setLabel("text link");
+        echo $form->text('service_link')->setLabel("link");
+        echo endBox();
+
+
+        echo beginBox("Bản đồ",true);
+        echo $form->text('title')->setLabel("Tiêu đề");
+        echo $form->text('subtitle')->setLabel("Tiêu đề phụ");
+         echo $form->repeater('map_items')->setLabel("Danh sách")->setFields([
+            $form->text('link')->setLabel("link bản đồ"),
+             $form->text('name_ja')->setLabel("Tên tiếng nhật"),
+             $form->text('name_en')->setLabel("Tên tiếng anh"),
+             $form->editor('des')->setLabel("Mô tả"),
 
         ]);
         echo endBox();
 
+         echo beginBox("tab",true);
+        echo $form->repeater('tab_items')->setLabel("Danh sách")->setFields([
+            $form->image('img')->setLabel("hình ảnh"),
+             $form->text('link')->setLabel("link"),
+             $form->text('title')->setLabel("Tiêu đề"),
+             $form->text('subtitle')->setLabel("Tiêu đề phụ"),
+             $form->editor('des')->setLabel("Mô tả"),
+
+        ]);
+        echo endBox();
+
+         echo beginBox("Liên hệ",true);
+            echo $form->text('contact_title')->setLabel("Tiêu đề");
+            echo $form->text('contact_subtitle')->setLabel("Tiêu đề phụ");
+            echo $form->text('contact_des')->setLabel("Mô tả");
+            // echo $form->image('tel_icon')->setLabel("icon");
+            echo $form->text('tel_title')->setLabel("Tiêu đề liên hệ");
+            echo $form->text('tel_tel')->setLabel("tel");
+            echo $form->text('tel_num')->setLabel("Số điện thoại");
+            echo $form->text('tel_des')->setLabel("Mô tả thời gian làm việc");
+            echo $form->text('request_title')->setLabel("Tiêu đề yêu cầu");
+            echo $form->text('request_link')->setLabel("link");
+            echo $form->text('request_txt')->setLabel("text link");
+
+        echo endBox();
+
     }
 
-    else if($post->post_type == 'page' && basename(get_page_template())=="aboutus.php") {
+    else if($post->post_type == 'page' && basename(get_page_template())=="company.php") {
         remove_post_type_support( 'page', 'editor' );
 
 
         $form = tr_form();
         echo beginBox("Banner Chính",true);
-        echo $form->row(
-            $form->image('banner_image')->setLabel("Banner"),
-            $form->image('banner_image_mobile')->setLabel("Banner Mobile")
-        );
-        echo $form->row(
-            $form->text('banner_title')->setLabel("Tiêu đề"),
-            $form->textarea('banner_content')->setLabel("Nội dung")
-        );
+            echo $form->text('banner_subtitle')->setLabel("Tiêu đề phụ");
+            echo $form->text('banner_title')->setLabel("Tiêu đề");
+            echo $form->editor('banner_des')->setLabel("Mô tả");
+            echo $form->image('banner_img')->setLabel("Hình ảnh");
         echo endBox();
 
-        echo beginBox("Tổng quan",true);
-        echo $form->row(
-            $form->image('oveview_bg')->setLabel("Hình ảnh")
-        );
-        echo $form->repeater('oveview_items')->setLabel("Nội dung")->setFields([
-            $form->repeater('group')->setLabel("")->setFields([
-                $form->row(
-                        $form->text('title')->setLabel("Tiêu đề"),
-                        $form->text('content')->setLabel("Mô tả"),
-                        $form->checkbox('highlight')->setLabel("Nổi bật")
-                    )
-            ])
-        ]);
+        
+        echo beginBox("Quản lý",true);
+        echo $form->text('management_title')->setLabel("Tiêu đề");
+            echo $form->text('management_subtitle')->setLabel("Tiêu đề phụ");
+            echo $form->image('management_img')->setLabel("Hình ảnh");
+        echo endBox();
+
+
+        echo beginBox("Lời chào hỏi",true);
+            echo $form->image('greet_img')->setLabel("Hình ảnh");
+            echo $form->text('greet_title')->setLabel("Tiêu đề");
+            echo $form->text('greet_subtitle')->setLabel("Tiêu đề phụ");
+            echo $form->editor('greet_des')->setLabel("Mô tả");
+            echo $form->text('greet_name')->setLabel("Tên");
+        echo endBox();
+
+        echo beginBox("Tổng quan",true);
+            echo $form->text('view_title')->setLabel("Tiêu đề");
+            echo $form->text('view_subtitle')->setLabel("Tiêu đề phụ");
+            echo $form->repeater('view_items')->setLabel("Danh sách")->setFields([
+                $form->text('title')->setLabel("Tiêu đề"),
+                $form->editor('des')->setLabel("Mô tả"),
+
+        ]); 
+        echo endBox();
+
+        echo beginBox("Lịch sử hình thành",true);
+            echo $form->text('history_title')->setLabel("Tiêu đề");
+            echo $form->text('history_subtitle')->setLabel("Tiêu đề phụ");
+            echo $form->repeater('history_items')->setLabel("Danh sách")->setFields([
+                $form->text('title')->setLabel("Tiêu đề"),
+                $form->editor('des')->setLabel("Mô tả"),
+
+        ]); 
+        echo endBox();
+
+         echo beginBox("Liên hệ",true);
+            echo $form->text('contact_title')->setLabel("Tiêu đề");
+            echo $form->text('contact_subtitle')->setLabel("Tiêu đề phụ");
+            echo $form->text('contact_des')->setLabel("Mô tả");
+            // echo $form->image('tel_icon')->setLabel("icon");
+            echo $form->text('tel_title')->setLabel("Tiêu đề liên hệ");
+            echo $form->text('tel_tel')->setLabel("tel");
+            echo $form->text('tel_num')->setLabel("Số điện thoại");
+            echo $form->text('tel_des')->setLabel("Mô tả thời gian làm việc");
+            echo $form->text('request_title')->setLabel("Tiêu đề yêu cầu");
+            echo $form->text('request_link')->setLabel("link");
+            echo $form->text('request_txt')->setLabel("text link");
+
         echo endBox();
 
 
     }
 
 
-    else if($post->post_type == 'page' && basename(get_page_template())=="thanks.php") {
+    else if($post->post_type == 'page' && basename(get_page_template())=="contact.php") {
         remove_post_type_support( 'page', 'editor' );
 
         $form = tr_form();
         echo beginBox("Banner Chính",true);
-        echo $form->image('banner')->setLabel("Hình banner");
-        echo $form->text('banner_title')->setLabel("Tiêu đề");
-        echo $form->editor('banner_description')->setLabel("Nội dung");
+            echo $form->text('banner_subtitle')->setLabel("Tiêu đề phụ");
+            echo $form->text('banner_title')->setLabel("Tiêu đề");
+            echo $form->editor('banner_des')->setLabel("Mô tả");
+            echo $form->image('banner_img')->setLabel("Hình ảnh");
         echo endBox();
 
+
+        echo beginBox("Liên hệ",true);
+            // echo $form->image('tel_icon')->setLabel("icon");
+            echo $form->text('tel_title')->setLabel("Tiêu đề liên hệ");
+            echo $form->text('tel_tel')->setLabel("tel");
+            echo $form->text('tel_num')->setLabel("Số điện thoại");
+            echo $form->text('tel_des')->setLabel("Mô tả thời gian làm việc");
+
+        echo endBox();
+
+        echo beginBox("form",true);
+            // echo $form->image('tel_icon')->setLabel("icon");
+            echo $form->text('form_title')->setLabel("Tiêu đề");
+
+        echo endBox();
 
 
     }

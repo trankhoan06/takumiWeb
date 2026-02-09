@@ -14,19 +14,38 @@ get_header();
 wp_enqueue_style( 'contact-css', get_template_directory_uri() . '/css/contact.css');
 wp_enqueue_script( 'contact-js', get_template_directory_uri() . '/js/contact.js');
 
+$pageID = get_queried_object_id();
+// Banner Chính
+$banner_subtitle = tr_posts_field('banner_subtitle', $pageID);
+$banner_title    = tr_posts_field('banner_title', $pageID);
+$banner_des      = tr_posts_field('banner_des', $pageID); // editor
+$banner_img      = wp_get_attachment_url(tr_posts_field('banner_img', $pageID));
+
+
+// =====================
+// Liên hệ
+$tel_title = tr_posts_field('tel_title', $pageID);
+$tel_tel   = tr_posts_field('tel_tel', $pageID);
+$tel_num   = tr_posts_field('tel_num', $pageID);
+$tel_des   = tr_posts_field('tel_des', $pageID);
+
+
+// =====================
+// Form
+$form_title = tr_posts_field('form_title', $pageID);
 ?>
     
 <section class="page_title">
         <div class="kl_container">
             <div class="page_title_line"></div>
-            <div class="page_title_subtitle txt_center txt_subtitle">CONTACT</div>
-            <div class="page_title_title txt_title txt_center">お問い合わせ</div>
+            <div class="page_title_subtitle txt_center txt_subtitle"><?= wp_kses_post($banner_subtitle) ?></div>
+            <div class="page_title_title txt_title txt_center"><?= wp_kses_post($banner_title) ?></div>
             <div class="page_title_des txt_15 txt_center">
-                鉄骨工事に関わることすべて、COLABOにお任せください。
+                <?= wp_kses_post($banner_des) ?>
             </div>
         </div>
         <div class="page_title_img img_full">
-            <img src="<?php echo get_template_directory_uri(); ?>/images/contact_hero.jpg" alt="">
+            <img src="<?php echo $banner_img ?>" alt="">
         </div>
     </section>
     <section class="contact_main pa_section">
@@ -35,14 +54,14 @@ wp_enqueue_script( 'contact-js', get_template_directory_uri() . '/js/contact.js'
                 <div class="contact_main_title_icon img_full ">
                     <img src="<?php echo get_template_directory_uri(); ?>/images/icon_tel.svg" alt="">
                 </div>
-                <div class="contact_main_title_txt txt_18">お電話でのお問い合わせ</div>
+                <div class="contact_main_title_txt txt_18"><?= wp_kses_post($tel_title) ?></div>
             </div>
             <div class="contact_main_line"></div>
             <div class="contact_main_tel txt_bold">
-                <div class="contact_main_tel_txt txt_uppercase txt_20">tel</div>
-                <div class="contact_main_tel_phone txt_40">03-6441-0220</div>
+                <div class="contact_main_tel_txt txt_uppercase txt_20"><?= wp_kses_post($tel_tel) ?></div>
+                <div class="contact_main_tel_phone txt_40"><?= wp_kses_post($tel_num) ?></div>
             </div>
-            <div class="contact_main_cap txt_15 txt_bold txt_center">（月～金　9:00～18:00　※土日祝日を除く）</div>
+            <div class="contact_main_cap txt_15 txt_bold txt_center"><?= wp_kses_post($tel_des) ?></div>
         </div>
     </section>
     <section class="contact_form pa_section">
@@ -51,7 +70,7 @@ wp_enqueue_script( 'contact-js', get_template_directory_uri() . '/js/contact.js'
                 <div class="contact_main_title_icon img_full ">
                     <img src="<?php echo get_template_directory_uri(); ?>/images/icon_tv.svg" alt="">
                 </div>
-                <div class="contact_main_title_txt txt_18">お電話でのお問い合わせ</div>
+                <div class="contact_main_title_txt txt_18"><?= wp_kses_post($form_title) ?></div>
             </div>
             <div class="contact_form_inner">
                 <div class="contact_form_item">
