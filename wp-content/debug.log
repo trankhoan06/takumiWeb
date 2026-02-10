@@ -75,3 +75,12 @@
 [09-Feb-2026 16:35:20 UTC] PHP Notice:  Trying to access array offset on value of type bool in D:\takumiWeb\wp-includes\class-wp-recovery-mode-email-service.php on line 368
 [09-Feb-2026 16:35:23 UTC] PHP Parse error:  syntax error, unexpected 'echo' (T_ECHO) in D:\takumiWeb\wp-content\themes\takumi\inc\typerocket-config.php on line 47
 [09-Feb-2026 16:35:23 UTC] PHP Parse error:  syntax error, unexpected 'echo' (T_ECHO) in D:\takumiWeb\wp-content\themes\takumi\inc\typerocket-config.php on line 47
+[10-Feb-2026 14:16:59 UTC] PHP Notice:  Undefined index: icon in D:\takumiWeb\wp-content\themes\takumi\page-templates\service.php on line 385
+[10-Feb-2026 14:16:59 UTC] PHP Notice:  Undefined index: icon in D:\takumiWeb\wp-content\themes\takumi\page-templates\service.php on line 385
+[10-Feb-2026 14:16:59 UTC] PHP Notice:  Undefined index: icon in D:\takumiWeb\wp-content\themes\takumi\page-templates\service.php on line 385
+[10-Feb-2026 15:23:46 UTC] PHP Notice:  Undefined index: icon in D:\takumiWeb\wp-content\themes\takumi\page-templates\service.php on line 385
+[10-Feb-2026 15:23:46 UTC] PHP Notice:  Undefined index: icon in D:\takumiWeb\wp-content\themes\takumi\page-templates\service.php on line 385
+[10-Feb-2026 15:23:46 UTC] PHP Notice:  Undefined index: icon in D:\takumiWeb\wp-content\themes\takumi\page-templates\service.php on line 385
+[10-Feb-2026 15:49:14 UTC] PHP Notice:  Undefined index: icon in D:\takumiWeb\wp-content\themes\takumi\page-templates\service.php on line 385
+[10-Feb-2026 15:49:14 UTC] PHP Notice:  Undefined index: icon in D:\takumiWeb\wp-content\themes\takumi\page-templates\service.php on line 385
+[10-Feb-2026 15:49:14 UTC] PHP Notice:  Undefined index: icon in D:\takumiWeb\wp-content\themes\takumi\page-templates\service.php on line 385

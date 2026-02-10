@@ -125,11 +125,11 @@ p{
 
 /* recruit_interview */
 
-.recruit_interview_inner{
+/* .recruit_interview_inner{
     display: flex;
     gap: 3rem;
     
-}
+} */
 .recruit_interview_item{
     display: flex;
     width: calc(50% - 1.5rem);

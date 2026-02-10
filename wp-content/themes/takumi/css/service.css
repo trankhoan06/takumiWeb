@@ -29,7 +29,8 @@
     display: flex;
     flex-wrap: wrap;
     row-gap: 6rem;
-    justify-content: space-between;
+    column-gap: 2rem;
+    /* justify-content: space-between; */
 }
 @media screen and (max-width:767px) {
     .service_hero_inner{
@@ -464,4 +465,158 @@
   .service_result_item_content_item_right {
     gap: 2.4rem;
   }
+}
+
+/* home_company */
+.home_company{
+    background: url(../images/home_company_bg.jpg) top;
+    background-size: cover;
+    width: 100%;
+    background-attachment: fixed;
+}
+.home_company_inner{
+    padding-block: 9rem 12rem;
+}
+.home_company_contact{
+    background-color: rgba(255, 255, 255, 0.6);
+    padding-bottom: 11.5rem;
+}
+.home_company_contact_inner{
+    padding-top: 10rem;
+    position: relative;
+}
+.home_company_contact_subtitle{
+    margin-bottom: 4rem;
+}
+.home_company_contact_des{
+    margin-bottom: 6rem;
+}
+.home_company_contact_list_item{
+    width: 50%;
+    position: relative;
+    z-index: 2;
+}
+.home_company_contact_list_item_title_icon{
+    width: 2.8rem;
+}
+.home_company_contact_list_item_title{
+    display: flex;
+    margin-bottom: .4rem;
+    justify-content: center;
+    gap: 1rem;
+}
+.home_company_contact_list_item_line{
+    width: 1px;
+    height: 1.5rem;
+    background-color: #333333;
+    margin-bottom: 1rem;
+    margin-inline: auto;
+}
+.home_company_contact_list_item_des{
+    color: #976b49;
+    font-weight: bold;
+    display: flex;
+    justify-content: center;
+    align-items: self-end;
+    gap: .7rem;
+    margin-bottom: 1rem;
+}
+.home_company_contact_list_item_button{
+    width: 38rem;
+    margin-inline: auto;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 6rem;
+    position: relative;
+    &:hover{
+      /* background-color: #743600; */
+      &::before{
+        opacity: 0;
+      }
+    }
+    &::before{
+      background: transparent
+    linear-gradient(97deg, #743600 0%, #d1a985 72%, #ae6938 100%) 0% 0%
+    no-repeat padding-box;
+    z-index: -1;
+    position: absolute;
+    inset: 0;
+    transition: all .4s ease;
+    content: "";
+    }
+    &::after{
+      content: "";
+      position: absolute;
+      inset: 0;
+      background-color: #743600;
+      z-index: -2;
+    }
+}
+.home_company_contact_list{
+    display: flex;
+}
+.home_company_contact_icon{
+    width: 16rem;
+    position: absolute;
+    left: -5rem;
+    top: -5rem;
+}
+.home_company_contact_list_item_title_txt{
+    font-weight: 500;
+    color: #000;
+}
+@media screen and (max-width:991px) {
+    .home_company_contact_list_item_button{
+        width: 100%;
+    }
+    .home_company_contact_list_item_line{
+        margin-bottom: 3rem;
+    }
+}
+@media screen and (max-width:767px) {
+    .home_company_inner{
+        padding-block: 7rem 7.5rem;
+    }
+    .home_company_contact_icon{
+        width: 6rem;
+        left: unset;
+        right: 0;
+        top: -5rem;
+    }
+    .home_company_contact_des{
+        font-weight: 500;
+    }
+    .home_company_contact_list{
+        flex-direction: column;
+        gap: 7.5rem;
+    }
+    .home_company_contact_list_item{
+        width: 100%;
+    }
+    .home_company_contact_list_item_txt {
+        letter-spacing: .45rem;
+    }
+    .home_company_contact_list_item_cap{
+        font-weight: bold;
+    }
+    .home_company_contact_list_item_title_icon{
+        width: 2.1rem;
+    }
+    .home_company_contact_list_item_title_txt{
+        font-size: 1.4rem;
+    }
+    .home_company_contact_list_item_line{
+        margin-bottom: 1.2rem;
+    }
+    .home_company_contact_list_item_button{
+        height: 5rem;
+    }
+    .home_company_contact{
+        padding-bottom: 8rem;
+    }
+    .home_company{
+        background-attachment: scroll !important;
+        background-position: center !important;
+    }
 }

@@ -159,29 +159,6 @@ $request_link  = tr_posts_field('request_link', $pageID);
         </div>
     </section>
     <section class="home_company">
-        <div class="home_company_inner">
-            <div class="kl_container">
-                <div class="home_company_list">
-                    <?php if (!empty($tab_items)) : ?>
-                        <?php foreach ($tab_items as $item): ?>
-                        <a href="<?= $item['link'] ?>" class="home_company_item">
-                            <div class="home_company_item_img img_full">
-                                <img src="<?= esc_url(wp_get_attachment_url($item['img'])) ?>" alt="">
-                            </div>
-                            <div class="home_company_item_content">
-                                <div class="home_company_item_content_title txt_title txt_center color_white"><?= $item['title'] ?></div>
-                                <div class="home_company_item_content_subtitle txt_subtitle txt_center color_white"><?= $item['subtitle'] ?></div>
-                                <div class="home_company_item_content_line"></div>
-                                <div class="home_company_item_content_des txt_center color_white">
-                                    <?= $item['des'] ?>
-                                </div>
-                            </div>
-                        </a>
-                        <?php endforeach; ?>
-                    <?php endif; ?>
-                </div>
-            </div>
-        </div>
         <div class="home_company_contact">
             <div class="kl_container">
                 <div class="home_company_contact_inner">

@@ -186,7 +186,7 @@
 
 /* home_company */
 .home_company{
-    background: url(/assets/images/home_company_bg.jpg) top;
+    background: url(../images/home_company_bg.jpg) top;
     background-size: cover;
     width: 100%;
     background-attachment: fixed;

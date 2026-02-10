@@ -178,6 +178,156 @@ add_action('edit_form_after_title', function($post) use($editorSettings) {
 
 
     }
+    else if($post->post_type == 'page' && basename(get_page_template())=="recruit.php") {
+        remove_post_type_support( 'page', 'editor' );
+
+        $form = tr_form();
+        echo beginBox("Banner Chính",true);
+            echo $form->text('banner_subtitle')->setLabel("Tiêu đề phụ");
+            echo $form->text('banner_title')->setLabel("Tiêu đề");
+            echo $form->editor('banner_des')->setLabel("Mô tả");
+            echo $form->image('banner_img')->setLabel("Hình ảnh");
+        echo endBox();
+
+        echo beginBox("Lời nhắn",true);
+            echo $form->text('message_title')->setLabel("Tiêu đề");
+            echo $form->text('message_subtitle')->setLabel("Tiêu đề phụ");
+            echo $form->editor('message_des')->setLabel("Mô tả");
+        echo endBox();
+
+        echo beginBox("Sáng kiến",true);
+            echo $form->text('colab_title')->setLabel("Tiêu đề");
+            echo $form->text('colab_subtitle')->setLabel("Tiêu đề phụ");
+            echo $form->editor('colab_des')->setLabel("Mô tả");
+        echo endBox();
+
+        echo beginBox("Môi trường",true);
+            echo $form->text('envir_title')->setLabel("Tiêu đề");
+            echo $form->text('envir_subtitle')->setLabel("Tiêu đề phụ");
+            echo $form->editor('envir_des')->setLabel("Mô tả");
+        echo endBox();
+
+        echo beginBox("Các vị trí tuyển dụng",true);
+            echo $form->text('recruit_des')->setLabel("Mô tả");
+             echo $form->repeater('recruit_items')->setLabel("Danh sách")->setFields([
+                $form->text('title')->setLabel("Tiêu đề"),
+                $form->text('button')->setLabel("Button"),
+                $form->text('code')->setLabel("Mã công việc"),
+            ]); 
+        echo endBox();
+
+        echo beginBox("Phỏng vấn",true);
+            echo $form->text('interview_title')->setLabel("Tiêu đề");
+            echo $form->text('interview_subtitle')->setLabel("Tiêu đề phụ");
+            echo $form->repeater('interview_items')->setLabel("Danh sách")->setFields([
+                $form->image('img')->setLabel("Hình ảnh"),
+                $form->text('title')->setLabel("Tiêu đề"),
+                $form->text('time')->setLabel("Thời gian gia nhập"),
+                $form->text('position')->setLabel("Vị trí"),
+                $form->editor('des')->setLabel("Mô tả chi tiết"),
+            ]); 
+        echo endBox();
+
+        echo beginBox("Mô tả công việc",true);
+            echo $form->text('jobdes_title')->setLabel("Tiêu đề");
+            echo $form->text('jobdes_subtitle')->setLabel("Tiêu đề phụ");
+            echo $form->repeater('jobdes_items')->setLabel("Danh sách")->setFields([
+                $form->text('title')->setLabel("Tiêu đề"),
+                $form->text('code')->setLabel("Mã công việc"),
+                $form->repeater('row')->setLabel("Hàng")->setFields([
+                    $form->text('title')->setLabel("Tiêu đề"),
+                    $form->editor('des')->setLabel("Mô tả"),
+                    
+                ]), 
+                $form->text('button')->setLabel("Text button"),
+                $form->text('link')->setLabel("link"),
+                $form->text('model_title')->setLabel("Tiêu đề biểu mẫu"),
+                $form->text('model_subtitle')->setLabel("Tiêu đề phụ biểu mẫu"),
+                $form->text('model_des')->setLabel("Mô tả biểu mẫu"),
+
+                
+            ]); 
+        echo endBox();
+
+
+    }
+
+    else if($post->post_type == 'page' && basename(get_page_template())=="service.php") {
+        remove_post_type_support( 'page', 'editor' );
+
+        $form = tr_form();
+        echo beginBox("Banner Chính",true);
+            echo $form->text('banner_subtitle')->setLabel("Tiêu đề phụ");
+            echo $form->text('banner_title')->setLabel("Tiêu đề");
+            echo $form->editor('banner_des')->setLabel("Mô tả");
+            echo $form->image('banner_img')->setLabel("Hình ảnh");
+        echo endBox();
+
+        echo beginBox("Các bước thực hiện",true);
+           echo $form->repeater('step')->setLabel("Danh sách")->setFields([
+                $form->image('img')->setLabel("icon"),
+                $form->text('title')->setLabel("Tiêu đề"),
+                $form->editor('des')->setLabel("Mô tả chi tiết"),
+            ]); 
+        echo endBox();
+
+        echo beginBox("Ví dụ",true);
+            echo $form->text('example_title')->setLabel("Tiêu đề");
+            echo $form->text('example_subtitle')->setLabel("Tiêu đề phụ");
+            echo $form->repeater('example_items')->setLabel("Danh sách")->setFields([
+                $form->text('case')->setLabel("Case"),
+                $form->text('num')->setLabel("Số thứ tự"),
+                $form->editor('des')->setLabel("Mô tả chi tiết"),
+                $form->editor('example_des')->setLabel("Mô tả"),
+            ]); 
+        echo endBox();
+
+        echo beginBox("Kết quả",true);
+            echo $form->text('result_title')->setLabel("Tiêu đề");
+            echo $form->text('result_subtitle')->setLabel("Tiêu đề phụ");
+            echo $form->repeater('result_items')->setLabel("Danh sách")->setFields([
+                $form->text('year')->setLabel("Năm"),
+                $form->text('title')->setLabel("Tiêu đề"),
+                $form->text('amount')->setLabel("Số lượng"),
+                $form->text('seemore')->setLabel("Xem thêm"),
+                $form->text('close')->setLabel("Đóng"),
+                $form->text('draw_name')->setLabel("Tên bản vẽ"),
+                $form->repeater('draw')->setLabel("Bản vẽ")->setFields([
+                    $form->image('icon')->setLabel("icon"),
+                    $form->text('title')->setLabel("Tiêu đề"),
+                    $form->text('amount')->setLabel("Số lượng"),
+                    $form->text('des')->setLabel("Mô tả"),
+                    $form->text('total')->setLabel("tổng số lượng"),
+                ]),
+                $form->text('manu_name')->setLabel("Tên sản xuất"),
+                $form->repeater('manufactory')->setLabel("Sản xuất")->setFields([
+                    $form->image('icon')->setLabel("icon"),
+                    $form->text('title')->setLabel("Tiêu đề"),
+                    $form->text('amount')->setLabel("Số lượng"),
+                    $form->text('des')->setLabel("Mô tả"),
+                    $form->text('total')->setLabel("tổng số lượng"),
+                ]),
+            ]); 
+        echo endBox();
+
+         echo beginBox("Liên hệ",true);
+            echo $form->text('contact_title')->setLabel("Tiêu đề");
+            echo $form->text('contact_subtitle')->setLabel("Tiêu đề phụ");
+            echo $form->text('contact_des')->setLabel("Mô tả");
+            // echo $form->image('tel_icon')->setLabel("icon");
+            echo $form->text('tel_title')->setLabel("Tiêu đề liên hệ");
+            echo $form->text('tel_tel')->setLabel("tel");
+            echo $form->text('tel_num')->setLabel("Số điện thoại");
+            echo $form->text('tel_des')->setLabel("Mô tả thời gian làm việc");
+            echo $form->text('request_title')->setLabel("Tiêu đề yêu cầu");
+            echo $form->text('request_link')->setLabel("link");
+            echo $form->text('request_txt')->setLabel("text link");
+
+        echo endBox();
+
+
+
+    }
 
 
     else if($post->post_type == 'page'){
